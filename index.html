@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>咩咩大饭店 · The Grand Baa-dapest Hotel</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐑</text></svg>" />
+  <script type="module" crossorigin src="./assets/index-qXbMMi3M.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CUUQ3uUt.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="gl"></canvas>
+
+    <!-- 画幅黑边（布达佩斯式画幅切换） -->
+    <div id="bars"><i class="bar t"></i><i class="bar b"></i><i class="bar l"></i><i class="bar r"></i></div>
+    <div id="ratio-tag"></div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="chip" id="hud-candles" data-label="蜡烛"><b>0</b><em>/ 30</em></div>
+      <div class="chip" id="hud-eggs" data-label="彩蛋"><b>0</b><em>/ 12</em></div>
+    </div>
+
+    <!-- 操作引导 -->
+    <div id="prompt"><div class="text"></div><div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/></svg></div></div>
+    <div id="toast"></div>
+    <div id="subtitle"></div>
+
+    <!-- 章节卡 -->
+    <div id="chapter-card"><img class="art" alt="" /><div class="veil"></div><div class="txt"><div class="num"></div><div class="zh"></div><div class="en"></div><div class="ratio"></div></div></div>
+
+    <!-- 贺卡 -->
+    <div id="card">
+      <div class="paper">
+        <div class="stamp"></div>
+        <div class="to">杨鲁玥</div>
+        <div class="hb">生日快乐</div>
+        <div class="body">
+          <p>愿你新的一岁里，身体健康，万事顺遂；</p>
+          <p>看的每一部电影都是好电影，</p>
+          <p>吃的每一块蛋糕都刚刚好甜。</p>
+          <p class="bless">愿平安喜乐常与你同在。</p>
+        </div>
+        <div class="sign">—— 黄小璐<span>2026 · 12 · 27</span></div>
+        <div class="next"><span data-key="confirm"></span> 合上贺卡</div>
+      </div>
+    </div>
+
+    <!-- 终章：许愿便笺（写的字只在这一页里，不上传、不保存） -->
+    <div id="wish">
+      <div class="note">
+        <div class="head">THE GRAND BAA-DAPEST HOTEL<span>咩咩大饭店 · 客房便笺</span></div>
+        <div class="ask">许个愿吧</div>
+        <textarea id="wish-text" maxlength="300" spellcheck="false" placeholder="写在这里……也可以什么都不写，在心里许"></textarea>
+        <div class="foot">
+          <div class="privacy">写下的字不会上传，也不会保存。<br />封好以后，只有你知道。</div>
+          <button id="wish-seal" type="button">封<br />好</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 终章：信 -->
+    <div id="letter">
+      <div class="paper">
+        <div class="crest"><img alt="" />THE GRAND BAA-DAPEST HOTEL</div>
+        <div class="to">鲁玥：</div>
+        <div class="hb">生日快乐！</div>
+        <div class="body">
+          <p>三十根蜡烛一根不少，全都找回来了；</p>
+          <p>淘气羊们也改过自新，留下来一起吃了蛋糕。</p>
+          <p>新的一岁，</p>
+          <p>愿你忙的事情都顺顺利利，</p>
+          <p>闲下来的时候，总有一部好电影可看；</p>
+          <p>愿你和家人都健健康康、开开心心。</p>
+          <p class="bless">愿平安喜乐常与你同在。</p>
+        </div>
+        <div class="sign">—— 黄小璐<span>2026 · 12 · 27</span></div>
+        <div class="ps">P.S. 小羊门童说，下次入住，给你升级成套房。</div>
+        <div class="next"><span data-key="confirm"></span> 收好这封信</div>
+      </div>
+    </div>
+
+    <!-- 片尾字幕 -->
+    <div id="credits"><div class="roll"></div></div>
+
+    <!-- 胶片倒数 -->
+    <canvas id="leader"></canvas>
+
+    <!-- 标题页 -->
+    <div id="title">
+      <div class="stage"><img class="art" alt="" /><i class="flame"></i></div>
+      <canvas class="snow"></canvas>
+      <div class="veil"></div>
+      <div class="frame">
+        <div class="small">黄小璐 出品</div>
+        <h1>咩咩大饭店</h1>
+        <div class="en">THE GRAND BAA-DAPEST HOTEL</div>
+        <div class="rule"></div>
+        <div class="menu">
+          <button id="start" type="button">点击开幕</button>
+          <button id="continue" class="ghost" type="button">继续游戏</button>
+          <button id="more" class="ghost" type="button">钥匙柜</button>
+        </div>
+        <div class="tips">建议用电脑浏览器全屏游玩 · 戴上耳机<br />全程约一小时 · 进度自动保存，随时可以离开</div>
+      </div>
+    </div>
+
+    <!-- 钥匙柜：选章、换帽子、解压房（通关以后才有选章） -->
+    <div id="rack"></div>
+
+    <div id="fade"></div>
+    <div id="loading"><div class="say">正在为你铺红毯…</div><div class="carpet"><i></i></div></div>
+  </div>
+</body>
+</html>
